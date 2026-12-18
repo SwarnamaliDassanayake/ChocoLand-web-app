@@ -1,0 +1,152 @@
+/* Define color variables at the root level */
+:root {
+    --light-chocolate: #f8f4f1; /* Light chocolate color */
+    --dark-chocolate: #3e2c41; /* Dark chocolate color for text and header/footer */
+    --chocolate-brown: #c97d47; /* Chocolate brown color for links, buttons, etc. */
+    --dark-brown: #1e1a1a; /* Darker brown for hover effects */
+    --dark-chocolate-hover: #4e2a1f; /* Darker chocolate for button hover */
+    --milk-chocolate: #d79a6a; /* Milk chocolate color */
+    --white-chocolate: #f0e6d2; /* White chocolate color */
+    --darkest-chocolate: #2a1a1b; /* Very dark chocolate color for deep contrast */
+    --chocolate-caramel: #bc8a57; /* Caramel chocolate color for text,background,borders */
+    --chocolate-cream: #d9c4a1; /* Light cream chocolate color for text,background,borders */
+    --cocoa-powder: #6f4f33; /* Cocoa powder brown for text,background,borders*/
+    --chocolate-pink: #f1c1c1; /* A pink chocolate shade for text,background,borders */
+}
+
+/* Reset some default browser styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body styling */
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--light-chocolate);
+    color: var(--dark-chocolate);
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* Header and Footer styling */
+header, footer {
+    background-color: var(--dark-chocolate);
+    color: #fff;
+    padding: 20px;
+    text-align: center;
+}
+
+header h1, footer h1 {
+    font-size: 2em;
+}
+
+/* Link styles */
+a {
+    color: var(--chocolate-brown);
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--dark-brown);
+}
+
+/* Button styling */
+button {
+    background-color: var(--chocolate-brown);
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    font-size: 1em;
+    border-radius: 5px;
+}
+
+button:hover {
+    background-color: var(--dark-chocolate-hover);
+}
+
+/* Common container for centering content */
+.container {
+    width: 90%;
+    margin: 0 auto;
+}
+
+/* General page padding */
+.page-content {
+    padding: 40px 0;
+}
+
+/* Card styling for products or general use */
+.card {
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 20px;
+    margin: 20px 0;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.card img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+}
+
+/* Footer links */
+footer a {
+    color: var(--chocolate-brown);
+    text-decoration: none;
+    padding: 5px 10px;
+}
+
+footer a:hover {
+    color: var(--dark-brown);
+}
+
+/* Custom classes for Chocolate theme */
+.chocolate-bg {
+    background-color: var(--dark-chocolate);
+    color: #fff;
+}
+
+.chocolate-text {
+    color: var(--dark-chocolate);
+}
+
+/* Form styling */
+input, select, textarea {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+input[type="submit"] {
+    background-color: var(--chocolate-brown);
+    color: white;
+    cursor: pointer;
+}
+
+input[type="submit"]:hover {
+    background-color: var(--dark-chocolate-hover);
+}
+
+/* Navigation Bar Styling */
+nav {
+    background-color: var(--dark-chocolate);
+    padding: 10px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    margin: 0 15px;
+    text-decoration: none;
+}
+
+nav a:hover {
+    color: var(--chocolate-brown);
+}

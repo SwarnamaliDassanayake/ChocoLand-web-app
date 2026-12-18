@@ -1,0 +1,335 @@
+/* Product Container */
+.product-container {
+    background-color: var(--white-chocolate);
+    border: 2px solid var(--chocolate-brown);
+    padding: 20px;
+    border-radius: 15px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Main Section */
+.main-section {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 40px;
+    border-bottom: 2px solid rosybrown;
+    padding: 20px;
+}
+
+/* Columns Layout */
+.left-column,
+.right-column {
+    padding: 20px;
+}
+
+/* Left Column */
+.left-column {
+    width: 45%;
+    border-right: 2px solid rosybrown;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Review List */
+.review-list {
+    margin-top: -10px;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    max-height: 350px;
+}
+
+/* Feedback Section */
+.bottom-row {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.feedback-input {
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #ddd;
+    font-size: 1em;
+}
+
+/* Right Column */
+.right-column {
+    width: 50%;
+}
+
+/* Product Image */
+.product-image img {
+    width: 100%;
+    max-width: 400px;
+    max-height: 400px;
+    height: auto;
+    object-fit: cover;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    display: block;
+    margin: 0 auto;
+}
+
+/* Product Info */
+.product-name {
+    font-size: 2em;
+    color: var(--dark-chocolate);
+}
+
+.category {
+    font-family: monospace;
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--cocoa-powder);
+    font-weight: semi-bold;
+}
+
+.price {
+    font-size: 1.5em;
+    color: var(--cocoa-powder);
+    margin: 0;
+    font-style: italic;
+    font-weight: bold;
+}
+
+.weight {
+    font-size: 1.1em;
+    color: var(--dark-chocolate);
+}
+
+/* Product Details Row */
+.product-details-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 20px 0;
+}
+
+/* Ratings and Status */
+.ratings span {
+    font-size: 1.1em;
+    color: var(--chocolate-brown);
+    font-family: cursive;
+    font-weight: bold;
+}
+
+.availability,
+.soldItems {
+    font-size: 1.1em;
+    color: var(--chocolate-pink);
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+/* Buttons */
+button.btn {
+    background-color: var(--chocolate-brown);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    margin-top: 20px;
+    font-size: 1.2em;
+    border-radius: 5px;
+}
+
+button.btn:hover {
+    background-color: var(--dark-chocolate-hover);
+}
+
+/* Product Information */
+.product-info h2 {
+    color: var(--darkest-chocolate);
+    margin-top: 30px;
+}
+
+.product-info table {
+    width: 100%;
+    margin-top: 10px;
+    border-collapse: collapse;
+    color: var(--dark-chocolate);
+}
+
+.product-info table td {
+    padding: 10px;
+    border-bottom: 1px solid rosybrown;
+    color: var(--dark-chocolate);
+}
+
+.product-info p {
+    margin-top: 10px;
+    line-height: 1.6;
+    color: var(--dark-chocolate);
+}
+
+/* Reviews Section */
+.reviews-section {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 40px;
+}
+
+.left-column h3,
+.right-column h3 {
+    color: var(--dark-chocolate);
+    margin-bottom: 20px;
+}
+
+.review {
+    background-color: var(--white-chocolate);
+    padding: 20px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    border: 1px solid #ddd;
+}
+
+.reviewer {
+    color: var(--chocolate-brown);
+    font-family: cursive;
+    font-weight: bold;
+    font-style: italic;
+    text-transform: capitalize;
+    font-size: 1.2em;
+}
+
+/* Feedback Mood */
+.feedback-mood {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.feedback-mood label {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    font-size: 1.5em;
+}
+
+/* Related Products */
+.related-products {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+/* Product Card */
+.product-card {
+    background-color: #fff;
+    padding: 15px;
+    text-align: center;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border: 1px solid #ddd;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+.product-card img {
+    width: 70%;
+    height: auto;
+    border-radius: 5px;
+    object-fit: cover;
+}
+
+.product-card .product-name {
+    font-size: 1em;
+    font-weight: bold;
+    margin-top: 10px;
+    color: var(--dark-chocolate);
+}
+
+.product-card .price {
+    color: var(--chocolate-brown);
+    margin-top: 5px;
+    font-size: 0.8em;
+}
+
+.product-card .stock,
+.product-card .sold-count {
+    color: var(--chocolate-pink);
+    font-size: 0.7em;
+    margin-top: 5px;
+}
+
+/* Card Footer */
+.card-footer {
+    margin-top: 10px;
+}
+
+.card-footer button {
+    background-color: var(--chocolate-brown);
+    color: white;
+    padding: 5px 10px;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+    font-size: 0.9em;
+}
+
+.card-footer button i {
+    font-size: 1.2em;
+}
+
+.card-footer button:hover {
+    background-color: var(--dark-chocolate-hover);
+}
+
+/* Responsive Styles */
+@media (max-width: 1200px) {
+    .product-container {
+        padding: 15px;
+    }
+
+    .main-section {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .left-column,
+    .right-column {
+        width: 100%;
+        padding: 10px;
+    }
+
+    .left-column {
+        border-bottom: 2px solid rosybrown;
+        border-right: none;
+    }
+
+    .product-info h2 {
+        font-size: 1.5em;
+    }
+
+    .product-info table td {
+        padding: 8px;
+    }
+
+    .product-image img {
+        width: 100%;
+        height: auto;
+    }
+
+    .reviews-section {
+        flex-direction: column;
+    }
+
+    .product-card img {
+        width: 100%;
+        height: auto;
+    }
+
+    button.btn {
+        width: 100%;
+        padding: 12px 0;
+        font-size: 1.5em;
+    }
+
+    .feedback-input {
+        width: 100%;
+    }
+}

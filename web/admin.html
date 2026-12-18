@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0,shrink-to-fit=no">
+        <link rel="icon" type="image/png" href="assets/chocoland.png">
+        <title>Admin</title>
+
+        <!-- Stylesheets -->
+        <link rel="stylesheet" href="css/styles.css">
+        <link rel="stylesheet" href="css/admin.css">
+        <link rel="stylesheet" href="css/header.css">
+        <link rel="stylesheet" href="css/footer.css">
+
+        <!-- Google Material Icons -->
+        <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    </head>
+    <body>
+
+        <!-- Header Section -->
+        <section id="header-placeholder"></section>
+
+        <!-- Welcome Section -->
+        <section class="welcome-section" style="margin-top: 20px; margin-bottom: 20px">
+            <div class="container" style="display: flex; align-items: center; justify-content: flex-start;">
+                <img src="assets/chocoland.png" alt="Chocoland Logo" style="width: 150px; height: auto; margin-right: 20px;">
+                <div>
+                    <h1>Welcome to Chocoland!</h1>
+                    <p>Come to us to make your delicious chocolate dreams come true. We're ready to bring any type of chocolate from around the world right to your doorstep!</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="container" style="margin: 20px auto;">
+
+            <!-- Admin Sections -->
+            <div class="admin-sections">
+
+                <!-- Product Management Section -->
+                <section class="admin-section">
+                    <h3>Manage Products</h3>
+
+                    <!-- Product Search Section -->
+                    <div class="admin-form">
+                        <h4>All Products</h4>
+                        <div class="form-row">
+                            <input type="text" id="search-product" placeholder="Search by name" oninput="searchProduct()">
+                            <select id="search-category" onchange="searchProduct()">
+                                <option value="">Search Category</option>
+                            </select>
+                        </div>
+                        <div id="search-results" class="search-results" style="max-height: 300px;">
+
+                            <!-- Sample Product Card -->
+                            <div class="product-item">
+                                <div class="form-column" style="max-width: 80%;">
+                                    <img id="image-product" src="assets/products/chocoland.png" 
+                                         alt="Product Name" style="width: 100px; height: 90px; margin-right: 2px;">
+                                </div>
+                                <div class="form-column" style="max-width: 80%; display: flex; flex-direction: column; align-items: flex-start;">
+                                    <strong id="search-product-name">Product Name</strong>
+                                    <div class="form-row" style="margin-top: 5px;">
+                                        <span id="search-product-category">Category</span>
+                                        <span style="margin-left: 15px;">Stock Count</span>
+                                        <span style="margin-left: 15px;">Rs. Price</span>
+                                    </div>
+                                </div>
+                                <div class="form-column" style="max-width: 20%;">
+                                    <button class="edit-btn">Edit</button>
+                                    <button class="delete-btn">Delete</button>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- Add/Edit Product Form Section -->
+                    <div class="admin-form" id="add-product-form">
+                        <h4 class="form-title">Product Details</h4>
+                        <input type="text" id="product-id" style="display:none;">
+                        <div class="form-row" style="justify-content: space-between;">
+                            <div class="form-column" style="max-width: 50%; align-items: center;">
+                                <img id="image-preview" src="assets/chocoland.png" alt="Image Preview" style="max-width: 70%; max-height: 300px; margin-bottom: 5px;">
+                                <input type="file" id="product-image" accept="image/*" onchange="previewImage()" style="display: none;">
+                                <button type="button" onclick="document.getElementById('product-image').click()" style="width: 60%; margin-left: 5%;">Choose Image</button>
+                            </div>
+                            <div style="display: flex;flex-direction: column;max-width: 50%;">
+                                <input type="text" id="product-name" placeholder="Enter product name" maxlength="50">
+                                <select id="product-category">
+                                    <option value="">Select Category</option>
+                                </select>
+                                <input type="number" id="product-stock-count" placeholder="Enter stock count">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <input type="number" id="product-weight" placeholder="Enter weight">
+                            <input type="number" id="product-price" placeholder="Enter price">
+                        </div>
+                        <textarea id="product-description" placeholder="Enter small description" maxlength="100"></textarea>
+                        <div class="form-row">
+                            <select id="product-Nutritional">
+                                <option value="">Select Nutritional</option>
+                            </select>
+                            <input type="number" id="product-nutritional-weight" placeholder="Enter weight">
+                            <button type="button" id="add-nutritional-info">+</button>
+                        </div>
+                        <table id="nutritional-table">
+                            <thead>
+                                <tr>
+                                    <th>Nutritional Info</th>
+                                    <th>Weight (g)</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                        <textarea id="ingredients" placeholder="Product Ingredients" maxlength="200"></textarea>
+                        <textarea id="product-origin" placeholder="Product Source(origin)" maxlength="50"></textarea>
+                        <textarea id="product-warehouse-instructions" placeholder="Product warehouse instructions" maxlength="200"></textarea>
+                        <button type="submit" id="add-product"><span class="material-icons">add_circle</span> Add Product</button>
+                        <button type="submit" id="update-product" style="display: none;"><span class="material-icons">save</span> Update Product</button>
+                    </div>
+                </section>
+
+                <!-- Order Management Section -->
+                <section class="admin-section">
+                    <h3>Manage Orders</h3>
+                    <div class="admin-form">
+                        <div class="form-row">
+                            <input type="text" id="search-order" placeholder="Search by Order-Id/Name/Mail">
+                            <input type="date" id="search-order-date" style="flex: 0.5;" onchange="filterOrdersByDate()">
+                        </div>
+                        <div class="search-results" id="search-orders" style="max-height: 1200px;">
+
+                            <!-- Sample Order Card -->
+                            <div class="product-item">
+                                <div class="form-column">
+                                    <div class="form-row" style="border-bottom: 1px solid var(--chocolate-pink);">
+                                        <strong id="order-id">Order ID</strong>
+                                        <span id="order-date">Order Date</span>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-column" style="max-width: 55%;">
+                                            <strong>Send to:</strong>
+                                            <span id="order-name">Recipient Name</span>,
+                                            <span id="order-address">Recipient Address</span>,
+                                            <span id="order-city">City</span>
+                                            <span id="order-mobile" style="font-size:12px; font-style: italic;">
+                                                <strong><span class="material-icons" style="vertical-align:middle; font-size:16px;">phone</span></strong>
+                                                Mobile Number
+                                            </span>
+                                            <span style="font-size:12px; font-style: italic;">
+                                                <strong><span class="material-icons" style="vertical-align:middle; font-size:16px;">email</span></strong>
+                                                <span id="order-email">Email Address</span>
+                                            </span>
+                                        </div>
+                                        <div class="form-column" style="max-width: 40%;">
+                                            <strong>Product Details:</strong>
+                                            <span id="order-product-name"><strong>Name:</strong> Product Name</span>
+                                            <span id="order-category"><strong>Category:</strong> Category</span>
+                                            <span id="order-price"><strong>Price:</strong> Rs. Price</span>
+                                            <span id="order-quantity"><strong>Quantity:</strong> Quantity</span>
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-column" style="min-width:45%;">
+                                            <span id="order-total"><strong>Total Price:</strong> Rs. Total</span>
+                                        </div>
+                                        <div class="form-column" style="max-width: 40%;">
+                                            <div class="form-row" style="justify-content: start; gap: 5px;">
+                                                <span id="order-status"><strong>Status:</strong> Order Status</span>
+                                                <button class="status-update-btn" style="min-width: 25px; height: 30px; padding: 0;">
+                                                    <span class="material-icons" style="vertical-align: middle; font-size: 1rem; color: white;">update</span>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+
+        <!-- Footer Section -->
+        <section id="footer-placeholder"></section>
+
+        <!-- Scripts -->
+        <script src="js/scripts.js"></script>
+        <script src="js/admin.js"></script>
+
+        <!-- Image Preview Script -->
+        <script>
+                                function previewImage() {
+                                    const fileInput = document.getElementById("product-image");
+                                    const preview = document.getElementById("image-preview");
+                                    if (fileInput.files && fileInput.files[0]) {
+                                        const reader = new FileReader();
+                                        reader.onload = e => preview.src = e.target.result;
+                                        reader.readAsDataURL(fileInput.files[0]);
+                                    } else {
+                                        preview.src = "assets/chocoland.png";
+                                    }
+                                }
+        </script>
+
+    </body>
+</html>

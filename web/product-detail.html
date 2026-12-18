@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0,shrink-to-fit=no">
+        <meta name="description" content="">
+        <link rel="icon" href="assets/chocoland.png" type="image/png">
+        <title>Product Detail</title>
+
+        <!-- Stylesheets -->
+        <link rel="stylesheet" href="css/styles.css">
+        <link rel="stylesheet" href="css/product-detail.css">
+        <link rel="stylesheet" href="css/header.css">
+        <link rel="stylesheet" href="css/footer.css">
+
+        <!-- Google Material Icons -->
+        <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    </head>
+    <body>
+
+        <!-- Header Section -->
+        <section id="header-placeholder"></section>
+
+        <!-- Main Product Container Section -->
+        <section class="container page-content">
+
+            <!-- Product Section -->
+            <div class="product-container">
+
+                <!-- Main Product Section -->
+                <div class="main-section">
+
+                    <!-- Product Image -->
+                    <div class="left-column">
+                        <div class="product-image">
+                            <img id="mainProductImage" src="assets/chocoland.png" alt="Chocolate Product" class="main-product-image">
+                        </div>
+                    </div>
+
+                    <!-- Product Details -->
+                    <div class="right-column">
+                        <small class="product-id" style="display: none;">Not available</small>
+                        <div class="product-header" style="display: flex; align-items: center; gap: 8px;">
+                            <h1 class="name" style="margin: 0;">Not available</h1>
+                            <small class="category">(Not available)</small>
+                        </div>
+
+                        <p class="description">Not available</p>
+                        <p class="weight" style="margin-top: 20px">Weight: Not available</p>
+                        <p class="price">$9.99</p>
+
+                        <!-- Ratings Section -->
+                        <div class="ratings">
+                            <span class="happy">😊</span> <span id="happy-count">0</span>
+                            <span class="natural">&nbsp;😐</span> <span id="natural-count">0</span>
+                            <span class="sad">&nbsp;😢</span> <span id="sad-count">0</span>
+                        </div>
+
+                        <!-- Stock & Sold Items Section -->
+                        <div class="product-stock-row" style="display: flex; gap: 20px; align-items: center;">
+                            <p class="availability">In Stock: Not available</p>
+                            <p class="soldItems">Sold: 0</p>
+                        </div>
+
+                        <!-- Action Buttons Section -->
+                        <button id="buyButton" class="button">
+                            <i class="material-icons">payments</i>
+                        </button>
+                        <button id="watchButton" class="button">
+                            <i class="material-icons">favorite_border</i>
+                        </button>
+                        <button id="cartButton" class="button">
+                            <i class="material-icons">add_shopping_cart</i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Expandable Product Information Section -->
+                <div class="product-info">
+                    <h2>Nutritional Information</h2>
+                    <table>
+                        <tbody id="nutrition-table" class="nutrition-table"></tbody>
+                    </table>
+
+                    <h2>Ingredients</h2>
+                    <p class="ingredients">Not available</p>
+
+                    <h2>Source (Origin)</h2>
+                    <p class="source">Not available</p>
+
+                    <h2>Warehouse Instructions</h2>
+                    <p class="warehouse">Not available</p>
+
+                    <h2>Shipping Information</h2>
+                    <p>
+                        Delivery in 5-7 business days. Sri Lanka-wide delivery fee: Rs. 300.
+                        <br>
+                        <span style="color: red">No returns.</span>
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- Reviews Section -->
+            <div class="reviews-section">
+
+                <!-- Customer Reviews & Feedback -->
+                <div class="left-column">
+                    <h3>Customer Reviews</h3>
+                    <div class="review-list">
+                        <div class="review">
+                            <div class="reviewer">
+                                <span class="customer">John Silva</span>
+                                <span class="status">😊</span>
+                            </div>
+                            <p class="review-text">"This chocolate is amazing! Smooth and rich."</p>
+                        </div>
+                    </div>
+
+                    <!-- Feedback Form Section -->
+                    <div class="bottom-row">
+                        <h3>Give Feedback</h3>
+
+                        <div class="feedback-mood">
+                            <label><input type="radio" name="mood" value="1" checked /> 😊</label>
+                            <label><input type="radio" name="mood" value="2" /> 😐</label>
+                            <label><input type="radio" name="mood" value="3" /> 😢</label>
+                        </div>
+
+                        <input type="text" id="userName" placeholder="Your Name" class="feedback-input" />
+                        <input type="text" id="userFeedback" placeholder="Your Feedback" class="feedback-input" style="height: 60px"/>
+                        <button id="sendFeedbackBtn">Send Feedback</button>
+                    </div>
+                </div>
+
+                <!-- Related Products Section -->
+                <div class="right-column">
+                    <h3>Related Products</h3>
+                    <div class="related-products" id="related-products">
+                        <!-- Dynamic product cards loaded via JS -->
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Footer Section -->
+        <section id="footer-placeholder"></section>
+
+        <!-- Scripts -->
+        <script src="js/scripts.js"></script>
+        <script src="js/product-detail.js"></script>
+
+        <!-- Dynamic Product & Feedback Handling -->
+        <script>
+            document.addEventListener("DOMContentLoaded", () => {
+                const urlParams = new URLSearchParams(window.location.search);
+                const currentProductId = urlParams.get("id");
+
+                if (currentProductId) {
+                    document.getElementById("buyButton").onclick = () => {
+                        window.location.href = `product-buy.html?id=${currentProductId}`;
+                    };
+                }
+            });
+        </script>
+
+    </body>
+</html>

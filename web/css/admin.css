@@ -1,0 +1,253 @@
+/* Admin Sections Wrapper */
+.admin-sections {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Admin Section Box */
+.admin-section {
+    flex: 1;
+    padding: 15px;
+    border-radius: 5px;
+    background-color: var(--white-chocolate);
+    border: 1px solid var(--chocolate-brown);
+}
+
+/* Section Titles */
+.admin-section h3 {
+    font-size: 1.2rem;
+    color: var(--darkest-chocolate);
+    margin-bottom: 15px;
+    border-bottom: 2px solid var(--chocolate-caramel);
+    display: inline-block;
+    padding-bottom: 5px;
+}
+
+/* Admin Form */
+.admin-form {
+    margin-bottom: 10px;
+    border-bottom: 1px solid var(--chocolate-pink);
+    padding-bottom: 10px;
+}
+
+/* Form Title */
+.form-itle {
+    font-size: 1.2rem;
+    color: var(--chocolate-pink);
+    margin-bottom: 10px;
+    margin-top: 10px;
+}
+
+/* Form Row Layout */
+.form-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: space-between;
+}
+
+/* Form Column Layout */
+.form-column {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Add Product Form */
+#add-product-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Form Inputs */
+.admin-form input,
+.admin-form select,
+.admin-form textarea {
+    padding: 10px;
+    font-size: 1rem;
+    border: 1px solid var(--cocoa-powder);
+    border-radius: 5px;
+    background-color: var(--white-chocolate);
+}
+
+/* Textarea */
+.admin-form textarea {
+    width: 100%;
+    height: auto;
+    resize: none;
+    min-height: 70px;
+    line-height: 1;
+}
+
+/* Product Item */
+.product-item {
+    background-color: var(--light-chocolate);
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Product Item Button */
+.product-item button {
+    padding: 5px 10px;
+    font-size: 1rem;
+    background-color: var(--chocolate-brown);
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-left: 10px;
+}
+
+/* Product Button Hover */
+.product-item button:hover {
+    background-color: var(--dark-chocolate-hover);
+}
+
+/* Search Results */
+.search-results {
+    margin-top: 10px;
+    overflow-y: auto;
+}
+
+.search-results span,
+strong {
+    color: var(--cocoa-powder);
+}
+
+.search-results strong {
+    font-style: oblique;
+}
+
+/* Image Preview */
+#image-preview {
+    max-width: 100px;
+    margin-left: 10px;
+}
+
+/* Product Image Input */
+#product-image {
+    margin-left: 10px;
+}
+
+/* Add Nutritional Info Button */
+#add-nutritional-info {
+    height: 40px;
+    padding: 10px;
+    font-size: 1rem;
+    background-color: var(--chocolate-brown);
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+#add-nutritional-info:hover {
+    background-color: var(--dark-chocolate-hover);
+}
+
+/* Nutritional Table */
+#nutritional-table {
+    margin-top: 10px;
+    width: 100%;
+    border-collapse: collapse;
+}
+
+#nutritional-table th,
+#nutritional-table td {
+    border: 1px solid #ccc;
+    padding: 5px;
+    text-align: center;
+}
+
+/* Stock Label */
+label[for="product-stock-count"] {
+    font-size: 1rem;
+    color: var(--dark-chocolate);
+}
+
+/* Category List */
+#category-list {
+    margin-top: 10px;
+    display: flex;
+    flex-wrap: wrap;
+}
+
+/* Category Input */
+.category-input {
+    border: none;
+    background: transparent;
+    outline: none;
+    font-size: 1rem;
+    flex-grow: 1;
+    text-align: center;
+    padding: 5px 0;
+}
+
+/* Category Bubble */
+.category-bubble {
+    display: inline-block;
+    background-color: var(--light-chocolate);
+    padding: 5px 15px;
+    margin: 10px;
+    position: relative;
+    font-size: 1rem;
+    font-weight: bold;
+    min-width: 5%;
+}
+
+/* Category Bubble Button */
+.category-bubble button {
+    position: absolute;
+    top: 50%;
+    left: -12px;
+    transform: translateY(-50%);
+    background-color: var(--chocolate-pink);
+    border: none;
+    cursor: pointer;
+    font-size: 0.9rem;
+    color: var(--dark-chocolate);
+    border-radius: 50%;
+    width: 25px;
+    height: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+}
+
+.category-bubble button:hover {
+    color: red;
+}
+
+/* Responsive Design */
+@media (min-width: 768px) {
+    .admin-sections {
+        flex-direction: row;
+        gap: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .admin-section h3 {
+        font-size: 1rem;
+    }
+
+    .admin-form input,
+    .admin-form select,
+    .admin-form button {
+        font-size: 0.9rem;
+        padding: 8px;
+    }
+
+    .admin-form button .material-icons {
+        font-size: 1rem;
+    }
+}

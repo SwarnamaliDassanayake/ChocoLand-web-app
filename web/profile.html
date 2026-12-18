@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0,shrink-to-fit=no">
+        <meta name="description" content="Chocoland - Your personalized chocolate profile">
+        <link rel="icon" type="image/png" href="assets/chocoland.png">
+        <title>Chocoland | My Profile</title>
+
+        <!-- Stylesheets -->
+        <link rel="stylesheet" href="css/styles.css">
+        <link rel="stylesheet" href="css/header.css">
+        <link rel="stylesheet" href="css/footer.css">
+        <link rel="stylesheet" href="css/profile.css">
+
+        <!-- Google Material Icons -->
+        <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    </head>
+    <body>
+
+        <!-- Header -->
+        <section id="header-placeholder"></section>
+
+        <!-- Profile Container -->
+        <section class="profile-container">
+
+            <!-- Profile Header -->
+            <div class="profile-header">
+                <div class="profile-avatar" onclick="openTab('profile', event)">
+                    <img src="assets/chocoland.png" alt="Profile">
+                </div>
+
+                <!-- Profile Tabs -->
+                <div class="profile-tabs">
+                    <button class="tab-btn active" onclick="openTab('orders', event)">
+                        <span class="material-icons">receipt_long</span> Orders
+                    </button>
+                    <button class="tab-btn" onclick="openTab('cart', event)">
+                        <span class="material-icons">shopping_cart</span> Cart
+                    </button>
+                    <button class="tab-btn" onclick="openTab('watch', event)">
+                        <span class="material-icons">favorite_border</span> Wish-List
+                    </button>
+                </div>
+            </div>
+
+            <!-- Orders Tab -->
+            <div id="orders" class="tab-content active">
+                <div class="order-form">
+                    <div class="form-row">
+                        <input type="text" id="search-input-order" placeholder="Search by name" style="flex: 2;">
+                        <select id="category-select-order" style="flex: 1;">
+                            <option value="">All Categories</option>
+                        </select>
+                    </div>
+                    <br>
+                    <div class="search-results" id="search-order">
+                        <!-- Sample Product/Order Card -->
+                        <div class="product-item order-item">
+                            <div class="product-image-box">
+                                <div class="order-status">
+                                    <span class="status-text">Pending</span>
+                                </div>
+                                <img id="image-product" src="assets/products/chocoland.png" alt="Product Name">
+                                <div class="product-info">
+                                    <strong class="product-name" id="search-product-name">Product Name</strong>
+                                    <strong class="product-category" id="search-product-category">Category</strong>
+                                </div>
+                            </div>
+
+                            <div class="product-details">
+                                <div class="card-header">
+                                    <span><strong>#123</strong></span>
+                                    <span>2026-04-06</span>
+                                </div>
+
+                                <div class="order-info">
+                                    <div class="left-info">
+                                        <strong style="font-style: italic">Order By:</strong>
+                                        <span> User Name,</span>
+                                        <span> Address.</span>
+                                        <span>City</span>
+                                        <span><strong><span class="material-icons" style="vertical-align:middle; font-size:16px;">phone</span></strong>Mobile No.</span>
+                                    </div>
+
+                                    <div class="right-info">
+                                        <span><strong>Price:</strong> (Rs. _ ) </span>
+                                        <span><strong>Qty:</strong> count</span>
+                                        <span><strong>Delivery:</strong> (Rs. _ )</span>
+                                        <span class="total-price"><strong>Total:</strong> (Rs. _ )</span>
+                                    </div>
+                                </div>
+
+                                <div class="product-actions">
+                                    <button class="cancel-btn" style="margin-left: auto; display: flex; align-items: center;">
+                                        <span class="material-icons">delete</span> Delete
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cart Tab -->
+            <div id="cart" class="tab-content">
+                <div class="cart-form">
+                    <div class="form-row">
+                        <input type="text" id="search-input-cart" placeholder="Search by name" style="flex: 2;">
+                        <select id="category-select-cart" style="flex: 1;">
+                            <option value="">All Categories</option>
+                        </select>
+                    </div>
+                    <br>
+                    <div class="search-results" id="search-cart">
+                        <div class="product-item cart-item">
+                            <div class="select-box">
+                                <input type="checkbox" class="cart-checkbox">
+                            </div>
+
+                            <div class="product-image-box">
+                                <img src="assets/products/chocoland.png" alt="Product Name">
+                                <div class="product-info">
+                                    <strong class="product-name">Product Name</strong> 
+                                    <strong class="product-category">Category</strong>
+                                </div>
+                            </div>
+
+                            <div class="cart-details">
+                                <span>Price: Rs. Price</span>
+                                <div class="qty-box">
+                                    <span>Quantity</span>
+                                    <input type="number" value="1" min="1" class="qty-input" data-id="1">
+                                </div>
+                                <span class="total-price">Total: Rs. Total</span>
+                                <div class="cart-actions">
+                                    <button class="buy-btn">
+                                        <span class="material-icons">payment</span>
+                                    </button>
+                                    <button class="remove-btn" data-id="1">
+                                        <span class="material-icons">delete</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Watchlist Tab -->
+            <div id="watch" class="tab-content">
+                <div class="watch-form">
+                    <div class="form-row">
+                        <input type="text" id="search-input-watch" placeholder="Search by name" style="flex: 2;">
+                        <select id="category-select-watch" style="flex: 1;">
+                            <option value="">All Categories</option>
+                        </select>
+                    </div>
+                    <br>
+                    <div class="search-results" id="search-watch">
+                        <div class="product-item cart-item">
+                            <div class="product-image-box">
+                                <img src="assets/products/chocoland.png" alt="Product Name">
+                            </div>
+
+                            <div class="product-details">
+                                <div class="card-header">
+                                    <span class="product-name">Product Name</span>
+                                    <span class="product-category">Category</span>
+                                </div>
+
+                                <p style="font-size: 12px;">Product Description</p>
+
+                                <div class="product-pricing">
+                                    <span class="price"><strong>Price:</strong> Rs. Price</span>
+                                </div>
+
+                                <div class="cart-actions">
+                                    <button class="buy-btn">
+                                        <span class="material-icons">payment</span>
+                                    </button>
+                                    <button class="cart-btn" data-watch-id="1">
+                                        <span class="material-icons">add_shopping_cart</span>
+                                    </button>
+                                    <button class="remove-btn" data-watch-id="1">
+                                        <span class="material-icons">delete</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Tab -->
+            <div id="profile" class="tab-content">
+                <div class="profile-card">
+                    <div class="profile-right">
+                        <h2>My Account</h2>
+                        <form class="profile-form" id="profile-form">
+
+                            <!-- Full Name -->
+                            <div class="form-row">
+                                <div class="form-group full-width">
+                                    <label for="full-name">Full Name</label>
+                                    <input type="text" id="full-name" name="fullName" placeholder="Enter your name" required>
+                                </div>
+                            </div>
+
+                            <!-- Email & Mobile -->
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="email">Email</label>
+                                    <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="mobile">Mobile</label>
+                                    <input type="text" id="mobile" name="mobile" placeholder="0712345678" maxlength="10"
+                                           pattern="^07(0|1|2|4|5|6|7|8)\d{7}$"
+                                           title="Enter valid Sri Lankan Mobile (07XXXXXXXX)" required>
+                                </div>
+                            </div>
+
+                            <!-- Password -->
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="password">New Password</label>
+                                    <input type="password" id="password" name="password"
+                                           placeholder="Enter new password"
+                                           pattern="^(?=.*[A-Za-z])(?=.*\d)(?=.*[@#&\-])[A-Za-z\d@#&\-]{5,}$"
+                                           title="Min 5 characters, include letters, numbers & @,#,&,-">
+                                </div>
+                                <div class="form-group">
+                                    <label for="confirm-password">Confirm Password</label>
+                                    <input type="password" id="confirm-password" name="confirmPassword"
+                                           placeholder="Re-enter password"
+                                           pattern="^(?=.*[A-Za-z])(?=.*\d)(?=.*[@#&\-])[A-Za-z\d@#&\-]{5,}$"
+                                           title="Re-enter the same password">
+                                </div>
+                            </div>
+
+                            <div class="profile-actions">
+                                <button id="update-user" type="submit" class="save-btn">Save Changes</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Footer -->
+        <section id="footer-placeholder"></section>
+
+        <!-- Scripts -->
+        <script src="js/scripts.js"></script>
+        <script src="js/profile.js"></script>
+
+        <!-- Tab Switching -->
+        <script>
+                        function openTab(tabName, event) {
+                            const contents = document.querySelectorAll(".tab-content");
+                            const buttons = document.querySelectorAll(".tab-btn");
+                            contents.forEach(c => c.classList.remove("active"));
+                            buttons.forEach(b => b.classList.remove("active"));
+                            document.getElementById(tabName).classList.add("active");
+                            event.currentTarget.classList.add("active");
+                        }
+        </script>
+
+        <!-- Pagination Setup -->
+        <script>
+            document.addEventListener('DOMContentLoaded', () => {
+                const allResultsContainers = document.querySelectorAll('.search-results');
+                const itemsPerPage = 10;
+                allResultsContainers.forEach(container => {
+                    const items = container.querySelectorAll('.product-item');
+                    let currentPage = 1;
+
+                    function showPage(page) {
+                        const start = (page - 1) * itemsPerPage;
+                        const end = start + itemsPerPage;
+                        items.forEach((item, index) => {
+                            item.style.display = (index >= start && index < end) ? 'flex' : 'none';
+                        });
+                    }
+
+                    function createPagination() {
+                        const totalPages = Math.ceil(items.length / itemsPerPage);
+                        const paginationDiv = document.createElement('div');
+                        paginationDiv.className = 'pagination';
+                        paginationDiv.style.margin = '10px 0';
+                        paginationDiv.style.textAlign = 'center';
+
+                        for (let i = 1; i <= totalPages; i++) {
+                            const btn = document.createElement('button');
+                            btn.textContent = i;
+                            btn.style.margin = '0 3px';
+                            btn.onclick = () => {
+                                currentPage = i;
+                                showPage(currentPage);
+                            };
+                            paginationDiv.appendChild(btn);
+                        }
+
+                        container.parentNode.insertBefore(paginationDiv, container.nextSibling);
+                    }
+
+                    showPage(currentPage);
+                    createPagination();
+                });
+            });
+        </script>
+
+    </body>
+</html>

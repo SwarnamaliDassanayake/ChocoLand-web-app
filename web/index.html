@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0,shrink-to-fit=no">
+        <meta name="description" content="Chocoland - Delicious chocolates delivered to your doorstep">
+        <link rel="icon" type="image/png" href="assets/chocoland.png">
+        <title>Chocoland | Home</title>
+
+        <!-- Stylesheets -->
+        <link rel="stylesheet" href="css/styles.css">
+        <link rel="stylesheet" href="css/index.css">
+        <link rel="stylesheet" href="css/header.css">
+        <link rel="stylesheet" href="css/footer.css">
+
+        <!-- Google Material Icons -->
+        <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    </head>
+    <body>
+
+        <!-- Header Section -->
+        <section id="header-placeholder"></section>
+
+        <!-- Welcome Section -->
+        <section class="welcome-section" style="margin: 20px 0;">
+            <div class="container" style="display: flex; align-items: center; gap: 20px;">
+                <img src="assets/chocoland.png" alt="Chocoland Logo" style="width: 150px; height: auto;">
+                <div>
+                    <h1>Welcome to Chocoland!</h1>
+                    <p>We bring delicious chocolates from around the world right to your doorstep! Explore, search, and enjoy your chocolate dreams.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Content Section -->
+        <section class="main-content page-content">
+            <div class="container">
+                <div class="content-row">
+
+                    <!-- Search Products Section -->
+                    <div class="search-section" style="background-color: var(--white-chocolate); max-height: 400px;">
+                        <h3>Search Our Products</h3>
+                        <label for="searchname">Search by Name:</label>
+                        <input type="text" id="searchname" placeholder="Type name">
+
+                        <label for="category-select">Category:</label>
+                        <select id="category-select">
+                            <option value="">Select a Category</option>
+                        </select>
+
+                        <label for="price-range">Price Range:</label>
+                        <div style="display: flex; gap: 5px;">
+                            <input type="number" id="price-start" min="0" placeholder="Min price">
+                            <input type="number" id="price-end" min="0" placeholder="Max price">
+                        </div>
+
+                        <div style="display: flex; gap: 10px; align-items: center; margin-top: 10px;">
+                            <button id="search-button">Search</button>
+                            <button id="refresh-button" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+                                <i class="material-icons">refresh</i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Product Listing Section -->
+                    <div class="product-listing">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <h3 id="main-category" class="main-category">Our Products</h3>
+                            <div class="sort-by">
+                                <select id="sortby">
+                                    <option value="1">Price Low to High</option>
+                                    <option value="2">Price High to Low</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Category Row / Products -->
+                        <div class="category-row" id="category-row">
+                            <!-- Products Carousel -->
+                            <div class="carousel">
+                                <div class="carousel-container" id="carousel-all">
+                                    <!-- Product Card -->
+                                    <div class="card">
+                                        <img 
+                                            src="assets/products/chocoland.png" 
+                                            alt="Product Name" 
+                                            class="product-image">
+
+                                        <div class="card-body">
+                                            <h5>Product Name</h5>
+                                            <p class="category">Category</p>
+                                            <p class="price"><strong>Rs. Price</strong></p>
+
+                                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                                <p class="stock">Stock: Stock Count</p>
+                                                <p class="sold-count">Sold: Sold Count</p>
+                                            </div>
+                                        </div>
+
+                                        <div class="card-footer">
+                                            <button>
+                                                <i class="material-icons">payments</i> Buy Now
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="carousel-controls">
+                                    <button class="carousel-prev" data-carousel="all">&#10094;</button>
+                                    <button class="carousel-next" data-carousel="all">&#10095;</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer Section -->
+        <section id="footer-placeholder"></section>
+
+        <!-- Scripts -->
+        <script src="js/scripts.js"></script>
+        <script src="js/index.js"></script>
+
+    </body>
+</html>

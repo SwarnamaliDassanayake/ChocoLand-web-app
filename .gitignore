@@ -1,0 +1,9 @@
+# Secret config files
+config.properties
+config.js
+
+# NetBeans Web Build folders (අනවශ්‍ය files)
+build/
+dist/
+nbproject/private/
+*.class

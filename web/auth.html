@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Login / Register - Chocoland</title>
+
+        <!-- Stylesheets -->
+        <link rel="stylesheet" href="css/styles.css">
+        <link rel="stylesheet" href="css/auth.css">
+
+        <!-- Google Material Icons -->
+        <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">    
+    </head>
+
+    <body>
+
+        <!-- Authentication Container -->
+        <div class="auth-container">
+
+            <!-- Branding Section / Left Side -->
+            <div class="auth-left">
+                <img src="assets/chocoland.png" alt="Logo">
+                <h1>Welcome to Chocoland</h1>
+                <p>Sweeten your shopping experience 🍫</p>
+            </div>
+
+            <!-- Forms Section / Right Side -->
+            <div class="auth-right">
+
+                <!-- Login Form Section -->
+                <form id="login" class="auth-form active">
+                    <h2>Login</h2>
+                    <input type="email" id="login-mail" placeholder="Email" required>
+                    <input type="password" id="login-password" placeholder="Password" required>
+                    <button type="submit" id="login-btn" class="auth-btn">Login</button>
+
+                    <p class="auth-switch">
+                        Not registered yet?
+                        <span onclick="switchAuth('register')">Create an account</span>
+                    </p>
+                </form>
+
+                <!-- Register Form Section -->
+                <form id="register" class="auth-form">
+                    <h2>Create Account</h2>
+                    <input type="text" id="reg-name" placeholder="Full Name" maxlength="100" required>
+                    <input type="email" id="reg-mail" placeholder="Email (e.g., example@gmail.com)" maxlength="100" 
+                           pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}" 
+                           title="Enter a valid email (example@gmail.com)" required>
+                    <input type="text" id="reg-mobile" placeholder="Mobile No. (e.g., 0712345678)" maxlength="10" 
+                           pattern="^07(0|1|2|4|5|6|7|8)\d{7}$" 
+                           title="Enter valid Sri Lankan Mobile (07XXXXXXXX)" required>
+                    <button type="submit" id="register-btn" class="auth-btn">Register</button>
+
+                    <p class="auth-switch">
+                        Already registered?
+                        <span onclick="switchAuth('login')">Login here</span>
+                    </p>
+                </form>
+
+            </div>
+
+        </div>
+
+        <!-- Auth Switch Script -->
+        <script>
+            function switchAuth(type) {
+                let forms = document.querySelectorAll(".auth-form");
+                forms.forEach(f => f.classList.remove("active"));
+                document.getElementById(type).classList.add("active");
+            }
+        </script>
+
+        <!-- Authentication Scripts -->
+        <script src="js/auth.js"></script>
+    </body>
+</html>
